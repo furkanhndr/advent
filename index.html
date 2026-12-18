@@ -318,12 +318,14 @@ let acilan = new Set();   // açılan kutular, açılış sırasıyla: n. açıl
 try { acilan = new Set(JSON.parse(localStorage.getItem(ANAHTAR)) || []); } catch {}
 if (ONIZLEME) acilan = new Set(KUTULAR.map((_, i) => i).slice(0, Number(PARAM.get("onizleme")) || 0));
 
-const gunBasi = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const [Y, A, G] = AYARLAR.ilkGun.split("-").map(Number);
-const kutuGunu = i => new Date(Y, A - 1, G + i);
-const hak = () => (ONIZLEME ? KUTULAR.length : KUTULAR.filter((_, i) => gunBasi(new Date()) >= kutuGunu(i)).length) - acilan.size;
+// Tarih sınırı yok: istediği gün başlar, her gün bir yeni kutu açabilir. Kaçırdığı gün birikmez.
+const SON = "advent-son-gun";
+const bugun = () => new Date().toLocaleDateString("sv");   // 2026-12-18 biçiminde, telefonun saatine göre
+let sonGun = null;
+try { sonGun = localStorage.getItem(SON); } catch {}
+const kalan = () => KUTULAR.length - acilan.size;
+const hak = () => ONIZLEME ? kalan() : Math.min(kalan(), sonGun === bugun() ? 0 : 1);
 const acilabilir = i => acilan.has(i) || hak() > 0;
-const tarih = d => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
 
 function kutuYap(i) {
   const [kagit, desen, kurdele] = KAGITLAR[i % KAGITLAR.length];
@@ -358,13 +360,13 @@ function ciz() {
   }));
 }
 
-// Günün durumu: bekleyen hediye ya da sıradaki tarih
+// Günün durumu: bugünün hediyesi hazır mı
 function siradaki() {
   const n = acilan.size, h = hak();
   if (n >= KUTULAR.length) return "Bütün kutular açıldı. Mutlu yıllar.";
   if (h > 1) return `${h} hediye seni bekliyor. İstediğin kutuyu seç.`;
-  if (h === 1) return "Bugünün hediyesi hazır. Bir kutu seç.";
-  return `${n ? "Sıradaki" : "İlk"} hediye ${tarih(kutuGunu(n))} günü.`;
+  if (h === 1) return n ? "Bugünün hediyesi hazır. Bir kutu seç." : "İlk hediyen hazır. Bir kutu seç.";
+  return "Bugünlük bu kadar. Yarın yeni bir kutu açabilirsin.";
 }
 
 // Sayfa hep karanlık açılır; düğme odayı ve şömineyi yakar
@@ -376,7 +378,7 @@ function isikCevir() {
 }
 
 function salla(b) {
-  $("durum").textContent = `${acilan.size ? "Bugünlük bu kadar." : "Daha değil."} ${siradaki()}`;
+  $("durum").textContent = siradaki();
   if (!SAKIN) b.firstChild.animate([0, -7, 7, -5, 5, 0].map(d => ({ transform: `rotate(${d}deg)` })), 420);
 }
 
@@ -406,7 +408,8 @@ async function ac(i) {
   const bu = ++sira;
   const ilk = !acilan.has(i);
   acilan.add(i);
-  if (!ONIZLEME) try { localStorage.setItem(ANAHTAR, JSON.stringify([...acilan])); } catch {}
+  if (ilk) sonGun = bugun();
+  if (!ONIZLEME) try { localStorage.setItem(ANAHTAR, JSON.stringify([...acilan])); localStorage.setItem(SON, sonGun); } catch {}
   $("durum").textContent = "";
   doldur([...acilan].indexOf(i));   // seçtiği kutu değil, açılış sırası belirler
   const kart = $("kart"), sahne = $("buyuk");
@@ -460,7 +463,7 @@ function saatKur() {
   const s = new Date(), dk = s.getMinutes();
   $("akrep").style.transform = `rotate(${s.getHours() % 12 * 30 + dk / 2}deg)`;
   $("yelkovan").style.transform = `rotate(${dk * 6}deg)`;
-  $("fisek").style.display = ONIZLEME || gunBasi(s) >= kutuGunu(KUTULAR.length - 1) ? "" : "none";
+  $("fisek").style.display = ONIZLEME || (s.getMonth() === 11 && s.getDate() === 31) || kalan() === 0 ? "" : "none";
 }
 
 // Kedi: gözünü açar, gerinip esner, geri kıvrılır

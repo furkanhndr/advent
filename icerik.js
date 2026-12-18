@@ -1,7 +1,7 @@
 // Hediyeler ve notlar. Sadece bu dosyayı değiştirmen yeterli.
 //
 // SIRA: Hediyeler yukarıdan aşağıya bu sırayla çıkar. Hangi kutuyu seçerse seçsin
-//       ilk gün 1. satır, ikinci gün 2. satır... Sırayı değiştirmek için satırların yerini değiştir.
+//       ilk açtığında 1. satır, ertesi gün 2. satır... Günde bir kutu açabilir, tarih sınırı yok.
 //
 // tur:    "hediye" | "kupon" | "foto" | "link"
 // baslik: hediyenin adı
@@ -15,7 +15,6 @@
 const AYARLAR = {
   baslik: "Advent Calendar",
   altBaslik: "Her gün bir tane. Acele etmek yok, sallamak serbest.",
-  ilkGun: "2026-12-20",
 };
 
 const KUTULAR = [
