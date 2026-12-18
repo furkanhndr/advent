@@ -15,6 +15,7 @@
 const AYARLAR = {
   baslik: "Advent Calendar",
   altBaslik: "Her gün bir tane. Acele etmek yok, sallamak serbest.",
+  ask: "Seni seviyorum",
 };
 
 const KUTULAR = [
@@ -22,10 +23,10 @@ const KUTULAR = [
     not: "Advent calendar istemiştin, ben de yazılımcı usulü yaptım. İlk hediyen yarın sabah seni bekliyor. Bu gece güzelce uyu, çayı ben demlerim." },
   { tur: "kupon",  baslik: "Trendyol Hediye Çeki", metin: "Almak istediğin elbise için.",
     not: "Hani elbise almak istiyordun ya, işte zamanı geldi. En çok hangisi içine siniyorsa onu seç. Giydiğinde ilk gören ben olayım, tek şartım bu." },
-  { tur: "hediye", baslik: "Senin Çiçeğin", metin: "Bugün masanda lilyumlar var.",
-    not: "İş ne kadar yoğun olursa olsun, bugün masana her baktığında bir gülümse. Akşam görüşünce kokusunu bana anlatırsın." },
   { tur: "kupon",  baslik: "Film seçme hakkı", metin: "Bu akşam ne izleyeceğimize sen karar veriyorsun.",
     not: "İtiraz hakkım yok. Uyuyakalma hakkım saklı." },
+  { tur: "hediye", baslik: "Senin Çiçeğin", metin: "Bugün masanda lilyumlar var.",
+    not: "İş ne kadar yoğun olursa olsun, bugün masana her baktığında bir gülümse. Akşam görüşünce kokusunu bana anlatırsın." },
   { tur: "kupon",  baslik: "Kahve Molası", metin: "Bugün bir kahveye kaçıyoruz. Yeri sen seç, yanına tatlıyı unutma.",
     not: "Soğuk bir kış günü, iki sıcak kahve ve karşımda sen. Bundan güzel mola mı olur?" },
   { tur: "kupon",  baslik: "Rossmann Hediye Çeki", metin: "Ne istersen al.",

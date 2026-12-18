@@ -20,6 +20,8 @@ h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.05; text-wrap:balance; }
 h1 .kalp { width:.72em; height:.66em; vertical-align:-.02em; animation:at 1.6s ease-in-out infinite; }
 @keyframes at { 0%,40%,100%{transform:none} 12%{transform:scale(1.18)} 24%{transform:scale(1.02)} 32%{transform:scale(1.12)} }
 header p { color:var(--soluk); margin-top:.35rem; text-wrap:balance; }
+#ask { margin-top:.1rem; color:#ff8f86; font:600 clamp(1.5rem,4.5vw,1.9rem)/1.1 Caveat,"Segoe Print",cursive; rotate:-2deg; }
+#ask:empty { display:none; }
 #durum { min-height:1.5em; color:var(--krem); font-weight:600; }
 
 button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
@@ -141,7 +143,7 @@ dialog > * { grid-area:1/1; }
 </head>
 <body>
 <div id="oda">
-  <header><h1><span id="baslik"></span> <svg class="kalp" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C-4 10 2 0 7.500 1 10 1.400 11.500 3.500 12 5c.5-1.500 2-3.600 4.500-4C22 0 28 10 12 21Z" fill="#ff6f66"/></svg></h1><p id="alt"></p><p id="durum" role="status"></p></header>
+  <header><h1><span id="baslik"></span> <svg class="kalp" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C-4 10 2 0 7.500 1 10 1.400 11.500 3.500 12 5c.5-1.500 2-3.600 4.500-4C22 0 28 10 12 21Z" fill="#ff6f66"/></svg></h1><p id="alt"></p><p id="ask"></p><p id="durum" role="status"></p></header>
   <div class="sahne">
     <svg viewBox="0 0 400 300" aria-hidden="true">
       <defs>
@@ -620,6 +622,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 
 document.title = $("baslik").textContent = AYARLAR.baslik;
 $("alt").textContent = AYARLAR.altBaslik;
+$("ask").textContent = AYARLAR.ask || "";
 ciz();
 odaCiz();
 saatKur();
