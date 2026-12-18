@@ -1,0 +1,5 @@
+# Yayına gitmeyecekler: sadece index.html ve icerik.js (ve fotoğraflar) yayınlanır
+docs
+.claude
+.gitignore
+.vercelignore
