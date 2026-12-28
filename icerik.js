@@ -9,6 +9,7 @@
 // not:    hediyenin yanındaki el yazısı not
 // foto:   resmi bu klasöre koy, gorsel: "dosya-adi.jpg" yaz
 // link:   adres: "https://..." ve dugme: "Düğmede yazacak metin"
+// acilis: "2027-01-01" yazarsan o hediye bu tarihten önce açılmaz (isteğe bağlı)
 //
 // Köşeli parantezli [yerler] senin doldurman gerekenler.
 
@@ -41,6 +42,6 @@ const KUTULAR = [
     not: "Kural basit: kaybeden bulaşıkları yıkar. Sana kıyak geçmeyeceğim ama kazanırsan da itiraz etmem." },
   { tur: "kupon",  baslik: "Şarap Gecesi", metin: "Şarap, peynir, mumlar, müzik. Bütün hazırlık benden.",
     not: "Bu gece hiçbir şeye elini sürmüyorsun. Sen sadece gel, kadehini al, yanıma otur. Şişe bitene kadar uzun uzun konuşalım." },
-  { tur: "hediye", baslik: "Bunun gerçeği de var", metin: "[Hediyeyi sakladığın yeri yaz]",
-    not: "İyi ki varsın. Mutlu yıllar." },
+  { tur: "hediye", baslik: "Son Kutu", metin: "Bu seferki ekranda değil. Gözlerini kapat, elini uzat.", acilis: "2027-01-01",
+    not: "12 kutu boyunca her seferinde yüzünü merak ettim. Bu takvim bitti ama biz yeni başlıyoruz. Yeni yılda da her günüm seninle olsun. Seni çok seviyorum. Mutlu yıllar." },
 ];

@@ -326,7 +326,8 @@ const bugun = () => new Date().toLocaleDateString("sv");   // 2026-12-18 biçimi
 let sonGun = null;
 try { sonGun = localStorage.getItem(SON); } catch {}
 const kalan = () => KUTULAR.length - acilan.size;
-const hak = () => ONIZLEME ? kalan() : Math.min(kalan(), sonGun === bugun() ? 0 : 1);
+const bekleyen = () => { const t = KUTULAR[acilan.size]?.acilis; return t && bugun() < t ? t : null; };   // sıradaki hediyenin günü gelmediyse o gün
+const hak = () => ONIZLEME ? kalan() : Math.min(kalan(), sonGun === bugun() || bekleyen() ? 0 : 1);
 const acilabilir = i => acilan.has(i) || hak() > 0;
 
 function kutuYap(i) {
@@ -368,6 +369,7 @@ function siradaki() {
   if (n >= KUTULAR.length) return "Bütün kutular açıldı. Mutlu yıllar.";
   if (h > 1) return `${h} hediye seni bekliyor. İstediğin kutuyu seç.`;
   if (h === 1) return n ? "Bugünün hediyesi hazır. Bir kutu seç." : "İlk hediyen hazır. Bir kutu seç.";
+  if (bekleyen()) return `${kalan() === 1 ? "Son" : "Sıradaki"} kutu ${new Date(bekleyen() + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} günü açılıyor.`;
   return "Bugünlük bu kadar. Yarın yeni bir kutu açabilirsin.";
 }
 
